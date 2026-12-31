@@ -1,0 +1,16 @@
+{
+	"name": "datafactorysudhirV22",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "c7a84f86-89f3-420f-b936-8a9739367f62",
+		"tenantId": "ce52e072-0a70-4f33-89cf-4a82b578e8ba"
+	}
+}
