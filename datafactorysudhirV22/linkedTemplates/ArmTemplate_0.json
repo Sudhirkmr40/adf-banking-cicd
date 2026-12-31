@@ -171,7 +171,7 @@
 			"properties": {
 				"activities": [
 					{
-						"name": "Copy data1",
+						"name": "pl_test_cicd",
 						"type": "Copy",
 						"dependsOn": [],
 						"policy": {
@@ -186,17 +186,12 @@
 							"source": {
 								"type": "SqlServerSource",
 								"queryTimeout": "02:00:00",
-								"partitionOption": "DynamicRange",
-								"partitionSettings": {
-									"partitionUpperBound": "",
-									"partitionLowerBound": ""
-								}
+								"partitionOption": "None"
 							},
 							"sink": {
 								"type": "ParquetSink",
 								"storeSettings": {
-									"type": "AzureBlobFSWriteSettings",
-									"copyBehavior": "FlattenHierarchy"
+									"type": "AzureBlobFSWriteSettings"
 								},
 								"formatSettings": {
 									"type": "ParquetWriteSettings"
