@@ -59,10 +59,12 @@
 		],
 		"parameters": {
 			"windowStart": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "@trigger().outputs.windowStartTime"
 			},
 			"windowEnd": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "@trigger().outputs.windowEndTime"
 			}
 		},
 		"annotations": []
