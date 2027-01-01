@@ -14,6 +14,10 @@
 					"value": "@table_name",
 					"type": "Expression"
 				},
+				"folderPath": {
+					"value": "@concat(dataset().table_name, '/year=', formatDateTime(dataset().windowStart, 'yyyy'), '/month=', formatDateTime(dataset().windowStart, 'MM'), '/day=', formatDateTime(dataset().windowStart, 'dd'))\n",
+					"type": "Expression"
+				},
 				"fileSystem": "bronze"
 			},
 			"compressionCodec": "snappy"
