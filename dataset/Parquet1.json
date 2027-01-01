@@ -5,17 +5,18 @@
 			"referenceName": "AzureDataLakeStorage1",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"table_name": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "Parquet",
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": {
-					"value": "@table_name",
-					"type": "Expression"
-				},
 				"folderPath": {
-					"value": "@concat(dataset().table_name, '/year=', formatDateTime(dataset().windowStart, 'yyyy'), '/month=', formatDateTime(dataset().windowStart, 'MM'), '/day=', formatDateTime(dataset().windowStart, 'dd'))\n",
+					"value": "@dataset().table_name",
 					"type": "Expression"
 				},
 				"fileSystem": "bronze"

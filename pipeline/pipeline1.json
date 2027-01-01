@@ -18,7 +18,7 @@
 					"source": {
 						"type": "SqlServerSource",
 						"sqlReaderQuery": {
-							"value": "SELECT * FROM dbo.BankTransactions\nWHERE txn_date >= '@{pipeline().parameters.windowStart}'\n  AND txn_date < '@{pipeline().parameters.windowEnd}'\n",
+							"value": "SELECT * FROM dbo.BankTransactions\nWHERE txn_date >= '@{pipeline().parameters.windowStart}'\n  AND txn_date < '@{pipeline().parameters.windowEnd}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -52,7 +52,13 @@
 				"outputs": [
 					{
 						"referenceName": "Parquet1",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"table_name": {
+								"value": "@concat('BankTransactions/', formatDateTime(pipeline().parameters.windowStart, 'yyyy-MM-dd'))",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			}
@@ -60,11 +66,11 @@
 		"parameters": {
 			"windowStart": {
 				"type": "string",
-				"defaultValue": "@trigger().outputs.windowStartTime"
+				"defaultValue": "2026-12-01T00:00:00Z"
 			},
 			"windowEnd": {
 				"type": "string",
-				"defaultValue": "@trigger().outputs.windowEndTime"
+				"defaultValue": "2026-12-02T00:00:00Z"
 			}
 		},
 		"annotations": []
